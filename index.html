@@ -41,7 +41,7 @@
 
 </head>
 
-<body>
+<body class="mb-40">
 
     <nav class="w-[90%] md:w-[85%] mx-auto flex flex-col md:flex-row justify-between items-center py-6 space-y-2">
         <div class="flex gap-2 items-center">
@@ -63,7 +63,7 @@
         <h1 class="font-bold text-3xl lg:text-5xl md:w-[60%] mx-auto text-center">Your Path to Adoption Starts Here</h1>
         <p class="text-center md:w-[60%] text-sm mx-auto">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a.</p>
        <div class="text-center">
-        <button class="px-4 rounded-lg py-2 border bg-btn-bg text-white">View More</button>
+        <button onclick="document.getElementById('main').scrollIntoView({behavior: 'smooth'})" class="px-4 rounded-lg py-2 border bg-btn-bg text-white">View More</button>
        </div>
         <div class="md:w-[60%] mx-auto">
             <img src="./images/pet.webp" alt="">
@@ -71,10 +71,29 @@
     </header>
 
 
-    <main>
-        <div class="w-[90%] mx-auto md:w-[60%] text-center space-y-3">
+    <main id="main">
+        <div class="w-[90%] mx-auto md:w-[60%] text-center space-y-3 pb-10">
             <h1 class="text-2xl font-bold">Adopt Your Best Friend</h1>
             <p class="text-sm">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a.</p>
+        </div>
+
+        <div class="w-[90%] mx-auto md:w-[85%] grid grid-cols-4 gap-5">
+            <div class="px-5 py-3 border flex items-center gap-2 justify-center rounded-lg">
+                <img src="./images/logo.webp" alt="">
+                <h4>c</h4>
+            </div>
+            <div class="px-5 py-3 border flex items-center gap-2 justify-center rounded-lg">
+                <img src="./images/logo.webp" alt="">
+                <h4>b</h4>
+            </div>
+            <div class="px-5 py-3 border flex items-center gap-2 justify-center rounded-lg">
+                <img src="./images/logo.webp" alt="">
+                <h4>a</h4>
+            </div>
+            <div class="px-5 py-3 border flex items-center gap-2 justify-center rounded-lg">
+                <img src="./images/logo.webp" alt="">
+                <h4>H</h4>
+            </div>
         </div>
 
     </main>

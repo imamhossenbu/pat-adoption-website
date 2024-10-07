@@ -98,7 +98,7 @@ const showDetails = (petId) => {
                
                 <div class="space-y-1 mt-5">
                     <h2 class="text-xl font-bold">${pet.pet_name}</h2>
-                <div class="grid grid-cols-2 border-b-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 border-b-2">
                     <div class="flex items-center gap-2">
                         <img src="./images/breed.png" alt="">
                         <p>Breed: ${pet.breed ? pet.breed : 'N/A'}</p>

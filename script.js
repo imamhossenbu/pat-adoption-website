@@ -11,7 +11,7 @@ const loadCategory = () => {
 }
 
 // Function to show pets for the selected category
-const showCategory = (categoryName,element) => {
+const showCategory = (categoryName, element) => {
 
 
     // Add spinner immediately
@@ -22,7 +22,7 @@ const showCategory = (categoryName,element) => {
     `;
 
     const buttons = document.querySelectorAll('.category-btn');
-    buttons.forEach(btn=>{
+    buttons.forEach(btn => {
         btn.classList.remove('active');
         element.classList.add('active');
     })
@@ -33,7 +33,7 @@ const showCategory = (categoryName,element) => {
         .then(data => {
             setTimeout(() => {
                 if (data.data.length === 0) {
-                   
+
                     allPets.innerHTML = `
                     <div class="bg-gray-100 border-2 py-10 rounded-lg col-span-3 text-center">
                         <div class="flex justify-center"><img src = "./images/error.webp" alt="No data available"></div>
@@ -42,10 +42,10 @@ const showCategory = (categoryName,element) => {
                         its layout. The point of using Lorem Ipsum is that it has a. </p>
                     </div>`;
                 } else {
-                   
+
                     displayCardsWithMessage(data.data);
                 }
-            }, 2000);  
+            }, 2000);
         })
         .catch(error => console.log('Error fetching category pets:', error));
 }
@@ -73,17 +73,69 @@ const loadAll = () => {
 }
 
 
-const showCard= (petId)=>{
+const showCard = (petId) => {
     fetch(`https://openapi.programming-hero.com/api/peddy/pet/${petId}`)
         .then(res => res.json())
-        .then(data => showCardImage(data.petData))
+        .then(data => showCardImage(data.petData)
+        )
 }
 
 
-const showCardImage= (card)=>{
-    image.innerHTML +=`
-        <div class="rounded-lg">
-                        <img src="${card.image}" alt="">
+const showDetails = (petId) => {
+    //    console.log(petId);
+
+    const modal= document.getElementById('my_modal_1');
+    const modalContent = document.getElementById('modal-content')
+
+    fetch(`https://openapi.programming-hero.com/api/peddy/pet/${petId}`)
+        .then(res => res.json())
+        .then(data => {
+            const pet = data.petData;
+            console.log(pet);
+            modalContent.innerHTML =
+            `
+            <img src="${pet.image}" alt="Pet Image" class="w-full h-40 rounded-lg object-cover">
+               
+                <div class="space-y-1 mt-5">
+                    <h2 class="text-xl font-bold">${pet.pet_name}</h2>
+                <div class="grid grid-cols-2 border-b-2">
+                    <div class="flex items-center gap-2">
+                        <img src="./images/breed.png" alt="">
+                        <p>Breed: ${pet.breed ? pet.breed : 'N/A'}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <img src="./images/birth.png" alt="">
+                        <p>Birth: ${pet.date_of_birth ? pet.date_of_birth : 'Birth not available'}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <img src="./images/gender.png" alt="">
+                        <p>Gender: ${pet.gender ? pet.gender : 'Gender Unavailable'}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pb-3">
+                        <img src="./images/price.png" alt="">
+                        <p>Price: ${pet.price ? pet.price : 'N/A'} $</p>
+                    </div>
+                    <div class="flex items-center gap-2 pb-3">
+                        <img src="./images/gender.png" alt="">
+                        <p>Vaccinated_status: ${pet.vaccinated_status ? pet.vaccinated_status : 'N/A'} </p>
+                    </div>
+                </div>
+                <h4 class="font-bold text-md">Details Information</h4>
+                <p>${pet.pet_details}</p>
+            `;
+            modal.showModal();
+        })
+}
+
+
+
+
+
+const showCardImage = (card) => {
+    console.log(card);
+    image.innerHTML += `
+        <div>
+                        <img class='rounded-lg' src="${card.image}" alt="">
                     </div>
     `
 }
@@ -121,7 +173,7 @@ const displayCardsWithMessage = (pets) => {
                     <div class="flex space-x-2 pt-5 border-t-2">
                         <button onclick="showCard(${pet.petId})" class="border px-4 py-2 rounded-md"><img src="./images/like.png"></button>
                         <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Adopt</button>
-                        <button class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Details</button>
+                        <button onclick="showDetails(${pet.petId})" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Details</button>
                     </div>
                 </div>
             </div>

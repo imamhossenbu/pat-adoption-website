@@ -3,6 +3,23 @@ const allPets = document.getElementById('allPets');
 const image = document.getElementById('image');
 
 
+const sorting=()=>{
+    fetch('https://openapi.programming-hero.com/api/peddy/pets')
+        .then(res => res.json())
+        .then(data => {
+            const allData = data.pets;
+            console.log(allData);
+
+            allData.sort((a, b) => b.price - a.price);
+
+            allPets.innerHTML = '';
+            displayCardsWithMessage(allData);
+            })
+        
+}
+
+
+
 // Load category data
 const loadCategory = () => {
     fetch('https://openapi.programming-hero.com/api/peddy/categories')
@@ -171,9 +188,9 @@ const displayCardsWithMessage = (pets) => {
                         <p>Price: ${pet.price ? pet.price : 'N/A'} $</p>
                     </div>
                     <div class="flex space-x-2 pt-5 border-t-2">
-                        <button onclick="showCard(${pet.petId})" class="border px-4 py-2 rounded-md"><img src="./images/like.png"></button>
+                        <button onclick="showCard(${pet.petId})" class="border px-4 py-2 rounded-md hover:bg-gray-200"><img src="./images/like.png"></button>
                         <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Adopt</button>
-                        <button onclick="showDetails(${pet.petId})" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Details</button>
+                        <button onclick="showDetails(${pet.petId})" class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600">Details</button>
                     </div>
                 </div>
             </div>

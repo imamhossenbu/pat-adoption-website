@@ -1,5 +1,7 @@
 const category = document.getElementById('category');
 const allPets = document.getElementById('allPets');
+const image = document.getElementById('image');
+
 
 // Load category data
 const loadCategory = () => {
@@ -70,6 +72,22 @@ const loadAll = () => {
         .catch(error => console.log('Error fetching all pets:', error));
 }
 
+
+const showCard= (petId)=>{
+    fetch(`https://openapi.programming-hero.com/api/peddy/pet/${petId}`)
+        .then(res => res.json())
+        .then(data => showCardImage(data.petData))
+}
+
+
+const showCardImage= (card)=>{
+    image.innerHTML +=`
+        <div class="rounded-lg">
+                        <img src="${card.image}" alt="">
+                    </div>
+    `
+}
+
 // Function to display cards and inject a message in the middle
 const displayCardsWithMessage = (pets) => {
 
@@ -101,7 +119,7 @@ const displayCardsWithMessage = (pets) => {
                         <p>Price: ${pet.price ? pet.price : 'N/A'} $</p>
                     </div>
                     <div class="flex space-x-2 pt-5 border-t-2">
-                        <button onclick="showCard()" class="border px-4 py-2 rounded-md"><img src="./images/like.png"></button>
+                        <button onclick="showCard(${pet.petId})" class="border px-4 py-2 rounded-md"><img src="./images/like.png"></button>
                         <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Adopt</button>
                         <button class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Details</button>
                     </div>

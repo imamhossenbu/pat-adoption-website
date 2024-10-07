@@ -9,9 +9,8 @@ const loadCategory = () => {
 }
 
 // Function to show pets for the selected category
-const showCategory = (categoryName) => {
-    // Clear previous pets displayed
-    allPets.innerHTML = '';
+const showCategory = (categoryName,element) => {
+
 
     // Add spinner immediately
     allPets.innerHTML = `
@@ -20,26 +19,31 @@ const showCategory = (categoryName) => {
         </div>
     `;
 
+    const buttons = document.querySelectorAll('.category-btn');
+    buttons.forEach(btn=>{
+        btn.classList.remove('active');
+        element.classList.add('active');
+    })
+
     // Fetch pets for the selected category
     fetch(`https://openapi.programming-hero.com/api/peddy/category/${categoryName}`)
         .then(res => res.json())
         .then(data => {
-            // After 3 seconds delay, check if data is available
             setTimeout(() => {
-                allPets.innerHTML = ''; // Clear the spinner
                 if (data.data.length === 0) {
-                    // Show no data available message
+                   
                     allPets.innerHTML = `
                     <div class="bg-gray-100 border-2 py-10 rounded-lg col-span-3 text-center">
                         <div class="flex justify-center"><img src = "./images/error.webp" alt="No data available"></div>
                         <h1 class="font-extrabold text-2xl">No Information Available</h1>
-                        <p class="text-sm mx-auto">It seems there are no pets available in this category at the moment.</p>
+                        <p class="text-sm w-[70%] mx-auto">It is a long established fact that a reader will be distracted by the readable content of a page when looking at 
+                        its layout. The point of using Lorem Ipsum is that it has a. </p>
                     </div>`;
                 } else {
-                    // If pets are available, display them
+                   
                     displayCardsWithMessage(data.data);
                 }
-            }, 2000);  // Delay for 3 seconds before clearing the spinner and displaying results
+            }, 2000);  
         })
         .catch(error => console.log('Error fetching category pets:', error));
 }
@@ -49,7 +53,7 @@ const displayCategories = (categories) => {
     categories.forEach(item => {
         const div = document.createElement('div');
         div.innerHTML = `
-            <div onclick="showCategory('${item.category.toLowerCase()}')" class="px-5 py-3 border flex items-center gap-2 justify-center rounded-lg cursor-pointer">
+            <div id='btn-${item.category}' onclick="showCategory('${item.category.toLowerCase()}',this)" class="px-5 py-3 border flex items-center gap-2 justify-center rounded-lg cursor-pointer category-btn">
                 <img src="${item.category_icon}" alt="${item.category} icon">
                 <h4 class="font-extrabold text-xl">${item.category}s</h4>
             </div>
@@ -68,6 +72,11 @@ const loadAll = () => {
 
 // Function to display cards and inject a message in the middle
 const displayCardsWithMessage = (pets) => {
+
+
+    allPets.innerHTML = '';
+
+
     pets.forEach((pet) => {
         const div = document.createElement('div');
         div.innerHTML = `

@@ -8,7 +8,6 @@ const sorting=()=>{
         .then(res => res.json())
         .then(data => {
             const allData = data.pets;
-            console.log(allData);
 
             allData.sort((a, b) => b.price - a.price);
 
@@ -64,7 +63,7 @@ const showCategory = (categoryName, element) => {
                 }
             }, 2000);
         })
-        .catch(error => console.log('Error fetching category pets:', error));
+
 }
 
 // Display categories
@@ -108,7 +107,6 @@ const showDetails = (petId) => {
         .then(res => res.json())
         .then(data => {
             const pet = data.petData;
-            console.log(pet);
             modalContent.innerHTML =
             `
             <img src="${pet.image}" alt="Pet Image" class="w-full h-40 rounded-lg object-cover">
@@ -149,7 +147,6 @@ const showDetails = (petId) => {
 
 
 const showCardImage = (card) => {
-    console.log(card);
     image.innerHTML += `
         <div>
                         <img class='rounded-lg' src="${card.image}" alt="">

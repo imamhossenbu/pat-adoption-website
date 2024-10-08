@@ -26,9 +26,13 @@
             font-family: "Lato", sans-serif;
         }
 
-        .active{
+        .active {
             background-color: #0E7A81;
             color: white;
+        }
+
+        .hidden {
+            display: none;
         }
     </style>
 
@@ -49,19 +53,46 @@
 </head>
 
 <body class="mb-40">
+    <nav class="w-[90%] md:w-[85%] mx-auto  py-6 space-y-2">
+        <div class="navbar bg-base-100">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="0"
+                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+                        <li><a> Home</a></li>
+                        <li>
+                            <a>Shop</a>
+                        </li>
+                        <li><a> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="flex items-center gap-2">
+                    <img src="./images/logo.webp" alt="">
+                    <h1 class="font-bold text-2xl">Peddy</h1>
+                </div>
 
-    <nav class="w-[90%] md:w-[85%] mx-auto flex flex-col md:flex-row justify-between items-center py-6 space-y-2">
-        <div class="flex gap-2 items-center">
-            <img class="w-[20%]" src="./images/logo.webp" alt="">
-            <h1 class="font-bold text-2xl">Peddy</h1>
-        </div>
-        <div class="flex gap-2 text-sm text-gray-500 font-medium">
-            <a href="">Home</a>
-            <a href="">Shop</a>
-            <a href="">Contact</a>
-        </div>
-        <div class="p-1 border rounded-full">
-            <img class="" src="./images/user.png" alt="">
+            </div>
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                    <li><a> Home</a></li>
+                    <li>
+                        <a>Shop</a>
+                    </li>
+                    <li><a> Contact</a></li>
+                </ul>
+            </div>
+            <div class="navbar-end">
+                <div class="p-2 rounded-full border">
+                    <img src="./images/user.png" alt="">
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -81,7 +112,7 @@
     </header>
 
 
-    
+
 
     <main id="main" class="w-[90%] mx-auto md:w-[85%]">
         <div class="w-[90%] mx-auto md:w-[60%] text-center space-y-3 pb-10">
@@ -97,47 +128,53 @@
         <div class="py-10 flex justify-between items-center">
             <h1 class="font-extrabold text-xl">Best Deal For You</h1>
             <div>
-                <button id="sorting" onclick="sorting()" class="border px-5 rounded-lg bg-btn-bg text-white py-2">Sort by Price</button>
+                <button id="sorting" onclick="sorting()" class="border px-5 rounded-lg bg-btn-bg text-white py-2">Sort
+                    by Price</button>
             </div>
         </div>
-        <section>
-            
+        <section id="adopt">
+            <dialog id="my_modal_4" class="modal">
+                <div id="modalContent" class="modal-box text-center w-[80%] md:w-[30%] mx-auto max-w-5xl">
+                    <div class="flex justify-center">
+                        <img src="./images/congratulations.png" alt="">
+                    </div>
+                    <h1 class="font-extrabold text-3xl">Congratulations</h1>
+                    <p class="py-4">Adoption Process is started for your pet</p>
+                    <h2 id="time" class="font-bold text-2xl">3</h2>
+                </div>
+            </dialog>
+
         </section>
 
 
 
-        <!-- Grid Layout for Cards -->
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-20">
             <div id="allPets" class=" col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             </div>
 
             <div class="bg-white shadow-md border rounded-lg overflow-hidden">
                 <div id="image" class="grid grid-cols-2 gap-2 p-4">
-                    
+
                 </div>
             </div>
         </div>
 
 
 
-        <!-- Open the modal using ID.showModal() method -->
+
         <dialog id="my_modal_1" class="modal">
             <div class="modal-box">
-                <div id="modal-content" class="py-4">
-                    
+                <div id="modal-content" class="py-2">
+
                 </div>
-                <div class="modal-action w-full flex justify-center">
-                    <form method="dialog w-full">
-                        
-                        <div>
-                            <button class="btn btn-primary px-10">Cancel</button>
-                        </div>
-                    </form> 
-                    
+
+                <div class="w-full btn btn-primary" onclick="my_modal_1.close()">
+                    <button>Cancel</button>
                 </div>
             </div>
         </dialog>
-        
+
 
     </main>
 

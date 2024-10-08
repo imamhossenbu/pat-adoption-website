@@ -1,9 +1,16 @@
 const category = document.getElementById('category');
 const allPets = document.getElementById('allPets');
 const image = document.getElementById('image');
-
+const time = document.getElementById('time');
 
 const sorting=()=>{
+
+
+    allPets.innerHTML = `
+    <div class="text-center col-span-3 py-10">
+        <i class="fas fa-spinner fa-pulse text-4xl"></i>
+    </div>
+`;
     fetch('https://openapi.programming-hero.com/api/peddy/pets')
         .then(res => res.json())
         .then(data => {
@@ -11,13 +18,12 @@ const sorting=()=>{
 
             allData.sort((a, b) => b.price - a.price);
 
-            allPets.innerHTML = '';
-            displayCardsWithMessage(allData);
-            })
-        
-}
-
-
+            
+            setTimeout(()=>{
+                displayCardsWithMessage(allData);
+            },2000)
+        })
+    }
 
 // Load category data
 const loadCategory = () => {
@@ -26,11 +32,8 @@ const loadCategory = () => {
         .then(data => displayCategories(data.categories))
 }
 
-// Function to show pets for the selected category
-const showCategory = (categoryName, element) => {
+const showCategory = (categoryName,element) => {
 
-
-    // Add spinner immediately
     allPets.innerHTML = `
         <div class="text-center col-span-3 py-10">
             <i class="fas fa-spinner fa-pulse text-4xl"></i>
@@ -43,7 +46,7 @@ const showCategory = (categoryName, element) => {
         element.classList.add('active');
     })
 
-    // Fetch pets for the selected category
+
     fetch(`https://openapi.programming-hero.com/api/peddy/category/${categoryName}`)
         .then(res => res.json())
         .then(data => {
@@ -60,6 +63,7 @@ const showCategory = (categoryName, element) => {
                 } else {
 
                     displayCardsWithMessage(data.data);
+
                 }
             }, 2000);
         })
@@ -80,12 +84,10 @@ const displayCategories = (categories) => {
     });
 }
 
-// Load all pets data
 const loadAll = () => {
     fetch('https://openapi.programming-hero.com/api/peddy/pets')
         .then(res => res.json())
-        .then(data => displayCardsWithMessage(data.pets))
-        .catch(error => console.log('Error fetching all pets:', error));
+        .then(data => displayCardsWithMessage(data.pets));
 }
 
 
@@ -98,7 +100,6 @@ const showCard = (petId) => {
 
 
 const showDetails = (petId) => {
-    //    console.log(petId);
 
     const modal= document.getElementById('my_modal_1');
     const modalContent = document.getElementById('modal-content')
@@ -154,7 +155,33 @@ const showCardImage = (card) => {
     `
 }
 
-// Function to display cards and inject a message in the middle
+
+
+const showAdopt = (element) => {
+
+    element.innerText = 'Adopted';
+    element.setAttribute('disabled', true); 
+
+    const modal = document.getElementById('my_modal_4');
+    let count = parseInt(time.innerText);
+
+    modal.showModal(); 
+
+    const id = setInterval(() => {
+        time.innerText = count--;
+        console.log(count);
+        if (count < 0) {
+            clearInterval(id);     
+            modal.close();         
+            time.innerText = 3;    
+        }
+    },1000); 
+};
+
+
+
+
+
 const displayCardsWithMessage = (pets) => {
 
 
@@ -186,17 +213,17 @@ const displayCardsWithMessage = (pets) => {
                     </div>
                     <div class="flex space-x-2 pt-5 border-t-2">
                         <button onclick="showCard(${pet.petId})" class="border px-4 py-2 rounded-md hover:bg-gray-200"><img src="./images/like.png"></button>
-                        <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Adopt</button>
+                        <button id="adoptBtn" onclick="showAdopt(this)" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Adopt</button>
                         <button onclick="showDetails(${pet.petId})" class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600">Details</button>
                     </div>
                 </div>
             </div>
         `;
 
-        // Append card to pets container
+
         allPets.append(div);
     });
 }
 
-loadAll();  // Load all pets on initial page load
-loadCategory();  // Load categories on initial page load
+loadAll();  
+loadCategory();  

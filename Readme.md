@@ -1,5 +1,5 @@
 # Peddy - Pet Adoption Platform
-####### Peddy is an intuitive and responsive pet adoption platform where users can browse, view, and adopt pets of various categories. The project integrates dynamic data fetching from an API to display pet information and allows users to filter by categories, view details, and adopt pets through a seamless user interface.
+###### Peddy is an intuitive and responsive pet adoption platform where users can browse, view, and adopt pets of various categories. The project integrates dynamic data fetching from an API to display pet information and allows users to filter by categories, view details, and adopt pets through a seamless user interface.
 
 ## Features
 
@@ -12,5 +12,9 @@
 
 ## ES6 Features Used in the Project
 
-1. **Arrow Functions**:
-        - Used for shorter syntax in function expressions, making the code cleaner and easier to read.
+1. **Arrow Functions**: Used for shorter syntax in function expressions, making the code cleaner and easier to read.
+2. **Template Literals**: Enables multi-line strings and string interpolation, allowing for more readable and maintainable code when creating HTML elements.
+3. **Destructuring Assignment**: Used to extract values from objects or arrays, simplifying variable assignment.
+4. **Let and Const**: `let` and `const` are used for variable declarations, providing block scope and making the code less error-prone than using `var`.
+5. **Promises**: Used for handling asynchronous operations, making it easier to work with asynchronous data fetching.
+javascript.

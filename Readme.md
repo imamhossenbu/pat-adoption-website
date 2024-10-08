@@ -1,5 +1,5 @@
 # Peddy - Pet Adoption Platform
-###### Peddy is an intuitive and responsive pet adoption platform where users can browse, view, and adopt pets of various categories. The project integrates dynamic data fetching from an API to display pet information and allows users to filter by categories, view details, and adopt pets through a seamless user interface.
+ Peddy is an intuitive and responsive pet adoption platform where users can browse, view, and adopt pets of various categories. The project integrates dynamic data fetching from an API to display pet information and allows users to filter by categories, view details, and adopt pets through a seamless user interface.
 
 ## Features
 
@@ -18,3 +18,6 @@
 4. **Let and Const**: `let` and `const` are used for variable declarations, providing block scope and making the code less error-prone than using `var`.
 5. **Promises**: Used for handling asynchronous operations, making it easier to work with asynchronous data fetching.
 javascript.
+
+
+## [Live link:-](https://b10-a6-pet-adoption.surge.sh/)

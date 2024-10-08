@@ -20,4 +20,4 @@
 javascript.
 
 
-## [Live link:-](https://b10-a6-pet-adoption.surge.sh/)
+## Live link:-[Peddy Website](https://b10-a6-pet-adoption.surge.sh/)

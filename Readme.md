@@ -1,5 +1,23 @@
-# Peddy - Pet Adoption Platform
- Peddy is an intuitive and responsive pet adoption platform where users can browse, view, and adopt pets of various categories. The project integrates dynamic data fetching from an API to display pet information and allows users to filter by categories, view details, and adopt pets through a seamless user interface.
+<div align="center">
+
+<img src="docs/images/cover.webp" width="100%" alt="Peddy screenshots">
+
+# Peddy
+
+**Browse, filter and adopt pets loaded from an API**
+
+<img src="https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML">
+<img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/daisyUI-1AD1A5?style=flat-square&logo=daisyui&logoColor=black" alt="daisyUI">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+
+<a href="https://b10-a6-pet-adoption.surge.sh/"><b>Live site</b></a>
+
+</div>
+
+---
+
+Peddy is an intuitive and responsive pet adoption platform where users can browse, view, and adopt pets of various categories. The project integrates dynamic data fetching from an API to display pet information and allows users to filter by categories, view details, and adopt pets through a seamless user interface.
 
 ## Features
 
